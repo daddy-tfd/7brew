@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>7Brew Landing Page — Claim Your 7 Brew Gift Card</title>
+<meta name="description" content="Claim your 7 Brew gift card reward in 4 simple steps. Complete sponsored deals and get your card by email." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff;
+    --ink:#101418;
+    --muted:#6b7680;
+    --line:#e3e9ee;
+    --blue:#0067b9;
+    --red:#e1251b;
+    --gold:#ffc72c;
+    --card-grad:linear-gradient(135deg,#0a2a4d 0%,#00508f 55%,#0072bc 100%);
+    --cta:#0067b9;
+    --cta-hover:#00508f;
+    --shadow:0 14px 32px rgba(6,30,56,.18);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --bg:#0d1319;
+      --ink:#f2f6f9;
+      --muted:#93a2ad;
+      --line:#26323d;
+      --cta:#0a84d6;
+      --cta-hover:#0067b9;
+      --shadow:0 14px 32px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  a{color:var(--blue)}
+  .serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .tracked{text-transform:uppercase;letter-spacing:.3em;font-weight:700}
+
+  /* ---------- Single-screen shell ---------- */
+  .screen{
+    flex:1;min-height:0;width:100%;max-width:620px;margin:0 auto;
+    padding:0 18px;display:flex;flex-direction:column;
+  }
+  main{display:flex;flex-direction:column;flex:none}
+
+  /* ---------- Wordmark header ---------- */
+  .topbar{padding:7px 4px 6px;text-align:center;border-bottom:1px solid var(--line);flex:none}
+  .wordmark{display:inline-flex;align-items:baseline;gap:.28em;font-weight:900;font-style:italic;letter-spacing:-.01em;line-height:1;color:var(--ink);text-decoration:none}
+  .wordmark .seven{font-size:clamp(21px,5.4vw,28px)}
+  .wordmark .mark{font-size:clamp(26px,6.8vw,35px);color:var(--red)}
+  .wordmark .mark b{color:var(--ink);font-weight:900}
+  .wordmark .brew{font-size:clamp(21px,5.4vw,28px)}
+  .wordmark-sub{margin-top:1px;font-size:8.5px;letter-spacing:.42em;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .wordmark-sub .chev{color:var(--red);letter-spacing:.1em}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:8px;text-align:center;flex:none}
+  .hero .kicker{color:var(--blue);font-size:clamp(10.5px,2.8vw,12px)}
+  .hero h1{font-size:clamp(26px,7vw,34px);line-height:1.06;margin:5px 0 4px;letter-spacing:-.01em}
+  .hero .sub{color:var(--muted);font-size:clamp(13px,3.5vw,14.5px);margin:0}
+
+  /* Reward card — compact */
+  .reward-card{position:relative;text-align:left;background:var(--card-grad);color:#fff;border-radius:var(--radius);padding:12px 18px 10px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;margin-top:10px;flex:none}
+  .reward-card::after{content:"";position:absolute;inset:auto -70px -110px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,0) 68%);pointer-events:none}
+  .reward-card .rc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .reward-card .rc-brand{font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase}
+  .reward-card .rc-type{font-size:10px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.72);text-align:right;line-height:1.4}
+  .reward-card .rc-label{margin-top:8px;font-size:10.5px;letter-spacing:.28em;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .reward-card .rc-value{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,9vw,44px);line-height:1.02;color:var(--gold);margin-top:1px}
+  .reward-card .rc-note{font-size:12px;line-height:1.32;color:rgba(255,255,255,.88);margin:3px 0 0;max-width:46ch}
+  .reward-card .rc-bottom{margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .reward-card .rc-foot{font-size:10.5px;letter-spacing:.3em;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .fav-btn{position:relative;z-index:2;width:32px;height:32px;min-height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+  .fav-btn svg{width:16px;height:16px;fill:rgba(255,255,255,.85);transition:fill .15s ease,transform .15s ease}
+  .fav-btn[aria-pressed="true"] svg{fill:#ff5a52;transform:scale(1.12)}
+  .fav-btn:focus-visible,.cta:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* Steps — compact, all four on screen */
+  .how{padding-top:10px;text-align:center;flex:none}
+  .how h2{color:var(--blue);font-size:11.5px;margin:0 0 7px}
+  .steps{list-style:none;margin:0 auto;padding:0;max-width:520px;text-align:left}
+  .steps li{position:relative;display:flex;gap:11px;align-items:flex-start;padding:0 0 6px 0}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:var(--line)}
+  .steps li:last-child::before{display:none}
+  .step-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center;position:relative;z-index:1}
+  .steps p{margin:0;padding-top:0;font-size:clamp(13.5px,3.7vw,15px);line-height:1.22;color:var(--ink);font-weight:600}
+  .steps p small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:0;line-height:1.3}
+
+  /* CTA */
+  .cta-wrap{padding-top:10px;text-align:center;flex:none}
+  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--cta);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(13.5px,3.8vw,16px);padding:12px 12px;border-radius:4px;transition:background .15s ease;min-height:46px}
+  .cta:hover{background:var(--cta-hover)}
+  .cta .arr{font-weight:400;letter-spacing:0}
+  .fineprint{color:var(--muted);font-size:11.5px;margin:5px 0 0;line-height:1.35}
+
+  /* Trustpilot rating — directly under the CTA, like the sample */
+  .trust{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);text-align:center}
+  .trust-name{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:16px;color:var(--ink);line-height:1.1}
+  .trust-name svg{width:18px;height:18px;fill:#00b67a}
+  .trust-stars{display:flex;justify-content:center;gap:4px;margin-top:5px}
+  .tstar{width:24px;height:24px;background:#00b67a;display:grid;place-items:center}
+  .tstar.off{background:#dcdce6}
+  .tstar svg{width:15px;height:15px;fill:#fff}
+  .trust-line{margin:4px 0 0;font-size:12.5px;color:var(--ink);line-height:1.3}
+  .trust-line .reviews{color:#00876a;text-decoration:underline;text-underline-offset:2px}
+
+  /* Shorter viewports: squeeze further so Trustpilot stays on screen */
+  @media (max-height:800px){
+    .hero h1{font-size:clamp(24px,6.6vw,31px)}
+    .reward-card .rc-value{font-size:clamp(31px,8.4vw,40px)}
+    .steps li{padding-bottom:5px}
+    .trust-stars .tstar{width:22px;height:22px}
+  }
+  @media (max-height:740px){
+    .steps p small{display:none}
+    .steps li{align-items:center}
+    .hero{padding-top:6px}
+    .how{padding-top:8px}
+    .cta-wrap{padding-top:8px}
+    .reward-card{margin-top:8px}
+  }
+  @media (max-height:660px){
+    .topbar{padding:5px 4px 4px}
+    .hero .sub{display:none}
+    .reward-card .rc-note{display:none}
+    .hero h1{font-size:clamp(22px,6.2vw,28px);margin:3px 0 2px}
+    .cta{padding:10px 12px;min-height:42px}
+    .trust{margin-top:6px;padding-top:6px}
+    .trust-name{font-size:14.5px}
+    .trust-name svg{width:15px;height:15px}
+    .tstar{width:20px;height:20px}
+    .tstar svg{width:12px;height:12px}
+    .trust-line{margin-top:3px;font-size:11.5px}
+  }
+  /* Taller desktop: breathe a little, stay one screen */
+  @media (min-height:1024px) and (min-width:700px){
+    .topbar{padding:12px 4px 10px}
+    .hero{padding-top:20px}
+    .hero h1{font-size:44px}
+    .reward-card{padding:20px 24px 16px;margin-top:18px}
+    .reward-card .rc-value{font-size:56px}
+    .reward-card .rc-note{font-size:13px}
+    .how{padding-top:20px}
+    .steps li{padding-bottom:12px}
+    .step-num{width:36px;height:36px;font-size:15px}
+    .steps li::before{left:17px;top:38px}
+    .steps p{font-size:16.5px}
+    .steps p small{font-size:12.5px}
+    .cta-wrap{padding-top:18px}
+    .cta{padding:18px 12px}
+    .trust-name{font-size:18px}
+    .tstar{width:26px;height:26px}
+    .tstar svg{width:17px;height:17px}
+  }
+</style>
+</head>
+<body>
+
+  <div class="screen">
+    <!-- Wordmark header -->
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Seven Brew — Drive Thru Coffee">
+        <span class="seven">SEVEN</span><span class="mark">7<b>B</b></span><span class="brew">BREW</span>
+      </a>
+      <div class="wordmark-sub">Drive Thru Coffee <span class="chev">&gt;&gt;&gt;</span></div>
+    </header>
+
+    <main>
+      <!-- Hero + reward card -->
+      <div class="hero">
+        <div class="kicker tracked">7 Brew Method Rewards</div>
+        <h1 class="serif">Claim Your<br />$500 7 Brew Gift Card<br />Today!</h1>
+        <p class="sub">Your $500 reward is waiting — tap below to grab it!</p>
+
+        <div class="reward-card" role="img" aria-label="7 Brew digital gift card reward card worth 500 dollars">
+          <div class="rc-top">
+            <div class="rc-brand">7 Brew</div>
+            <div class="rc-type">Digital<br />Reward</div>
+          </div>
+          <div class="rc-label">Reward Value</div>
+          <div class="rc-value">$500</div>
+          <p class="rc-note">Good toward any drink at 7 Brew drive-thru stands — coffees, 7 Energy, 7 Fizz, teas, lemonades, smoothies &amp; shakes.</p>
+          <div class="rc-bottom">
+            <div class="rc-foot">7 Brew Card</div>
+            <button class="fav-btn" id="favBtn" type="button" aria-pressed="false" aria-label="Save this reward to your favourites on this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it works — the 4 steps, all on this one screen -->
+      <div class="how">
+        <h2 class="tracked">How It Works</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <p>Click “Continue to Next Step”</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <p>Enter your email
+              <small>So your gift card can be sent to you.</small>
+            </p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <p>Complete 3–5 Deals to Unlock your Reward
+              <small>Free trials, surveys or sign-ups — 2–5 minutes each.</small>
+            </p>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <p>Claim your Reward
+              <small>Sent to your email within 24–48 hours after the deals.</small>
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="cta-wrap">
+        <a class="cta" href="https://www.brewreward.com/" rel="noopener">Continue to Next Step <span class="arr" aria-hidden="true">→</span></a>
+        <p class="fineprint">Completion of sponsored deals is required to claim your reward.</p>
+
+        <div class="trust" role="img" aria-label="Trustpilot rating: 4.5 out of 5, based on 7,983 reviews">
+          <div class="trust-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg>
+            <span>Trustpilot</span>
+          </div>
+          <div class="trust-stars" aria-hidden="true">
+            <span class="tstar"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg></span>
+            <span class="tstar"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg></span>
+            <span class="tstar"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg></span>
+            <span class="tstar"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg></span>
+            <span class="tstar off"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.83 6.36 6.97.72-5.18 4.73 1.38 6.86L12 17.77l-6 3.5 1.38-6.86L2.2 9.68l6.97-.72L12 2.6z"/></svg></span>
+          </div>
+          <p class="trust-line"><b>4.5</b> out of 5 · <span class="reviews">7,983 reviews</span></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // Favourite heart on the reward card — in-page only, like the sample's heart icon.
+  (function () {
+    var btn = document.getElementById('favBtn');
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!on));
+      btn.setAttribute('aria-label', !on ? 'Reward saved — tap to unsave' : 'Save this reward to your favourites on this page');
+    });
+  })();
+</script>
+</body>
+</html>
